@@ -1,6 +1,6 @@
-P1,Paracetamol,Générique,20,1.5
-P2,Aspirine,Générique,5,0.8
-P3,Ibuprofène,Générique,2,2.0
-P100,DemoProduit,Générique,10,12.5
-P100,DemoProduit,Générique,10,12.5
-P100,DemoProduit,Générique,10,12.5
+123,Extra,drug,28,200.0,images/default.png
+P1,Paracetamol,Générique,20,1.5,images/default.png
+P2,Aspirine,Générique,5,0.8,images/default.png
+P3,Ibuprofène,Générique,2,2.0,images/default.png
+Pc8953451,Morphine,drug,3,500.0,images/default.png
+P4,Doliprane,drug,2,200.0,images/default.png

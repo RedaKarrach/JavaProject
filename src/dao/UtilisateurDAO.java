@@ -156,6 +156,35 @@ public class UtilisateurDAO {
         return utilisateurs;
     }
 
+    // Obtenir par nom exact (pour login)
+    public Utilisateur obtenirParNom(String nom) {
+        String sql = "SELECT * FROM utilisateurs WHERE nom = ?";
+
+        try (Connection conn = DatabaseManager.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, nom);
+            ResultSet rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                String id = rs.getString("id");
+                String nomUser = rs.getString("nom");
+                String role = rs.getString("role");
+
+                if ("ADMIN".equals(role)) {
+                    return new Admin(id, nomUser);
+                } else if ("PHARMACIEN".equals(role)) {
+                    return new Pharmacien(id, nomUser);
+                } else {
+                    return new Utilisateur(id, nomUser, role);
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Erreur obtention utilisateur par nom: " + e.getMessage());
+        }
+        return null;
+    }
+
     // Obtenir par role
     public List<Utilisateur> obtenirParRole(String role) {
         List<Utilisateur> utilisateurs = new ArrayList<>();

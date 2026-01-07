@@ -27,7 +27,8 @@ public class DatabaseManager {
                 nom TEXT NOT NULL,
                 categorie TEXT NOT NULL,
                 quantite INTEGER NOT NULL,
-                prix REAL NOT NULL
+                prix REAL NOT NULL,
+                image_path TEXT DEFAULT 'images/default.png'
             )
             """,
 

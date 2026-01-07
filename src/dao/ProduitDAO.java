@@ -10,7 +10,7 @@ public class ProduitDAO {
 
     // CREATE - Ajouter un produit (remplace si déjà présent pour éviter les collisions PK)
     public synchronized boolean ajouter(Produit p) {
-        String sql = "INSERT OR REPLACE INTO produits (id, nom, categorie, quantite, prix) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT OR REPLACE INTO produits (id, nom, categorie, quantite, prix, image_path) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -20,6 +20,7 @@ public class ProduitDAO {
             pstmt.setString(3, p.getCategorie());
             pstmt.setInt(4, p.getQuantite());
             pstmt.setDouble(5, p.getPrix());
+            pstmt.setString(6, p.getImagePath());
 
             int rowsAffected = pstmt.executeUpdate();
             System.out.println("Produit ajoute: " + p.getNom());
@@ -47,7 +48,8 @@ public class ProduitDAO {
                         rs.getString("nom"),
                         rs.getString("categorie"),
                         rs.getInt("quantite"),
-                        rs.getDouble("prix")
+                        rs.getDouble("prix"),
+                        rs.getString("image_path")
                 );
             }
         } catch (SQLException e) {
@@ -71,7 +73,8 @@ public class ProduitDAO {
                         rs.getString("nom"),
                         rs.getString("categorie"),
                         rs.getInt("quantite"),
-                        rs.getDouble("prix")
+                        rs.getDouble("prix"),
+                        rs.getString("image_path")
                 ));
             }
         } catch (SQLException e) {
@@ -82,7 +85,7 @@ public class ProduitDAO {
 
     // UPDATE - Mettre a jour un produit
     public synchronized boolean mettreAJour(Produit p) {
-        String sql = "UPDATE produits SET nom = ?, categorie = ?, quantite = ?, prix = ? WHERE id = ?";
+        String sql = "UPDATE produits SET nom = ?, categorie = ?, quantite = ?, prix = ?, image_path = ? WHERE id = ?";
 
         try (Connection conn = DatabaseManager.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -91,7 +94,8 @@ public class ProduitDAO {
             pstmt.setString(2, p.getCategorie());
             pstmt.setInt(3, p.getQuantite());
             pstmt.setDouble(4, p.getPrix());
-            pstmt.setString(5, p.getId());
+            pstmt.setString(5, p.getImagePath());
+            pstmt.setString(6, p.getId());
 
             int rowsAffected = pstmt.executeUpdate();
             System.out.println("Produit mis a jour: " + p.getNom());
@@ -138,7 +142,8 @@ public class ProduitDAO {
                         rs.getString("nom"),
                         rs.getString("categorie"),
                         rs.getInt("quantite"),
-                        rs.getDouble("prix")
+                        rs.getDouble("prix"),
+                        rs.getString("image_path")
                 ));
             }
         } catch (SQLException e) {
@@ -164,7 +169,8 @@ public class ProduitDAO {
                         rs.getString("nom"),
                         rs.getString("categorie"),
                         rs.getInt("quantite"),
-                        rs.getDouble("prix")
+                        rs.getDouble("prix"),
+                        rs.getString("image_path")
                 ));
             }
         } catch (SQLException e) {

@@ -33,20 +33,29 @@ public class MainFX extends Application {
         // Initialize database
         DatabaseManager.initialiserBDD();
 
-        primaryStage.setTitle("Gestion Pharmacie - Système Complet");
+        // Create default admin account "reda" if not exists
+        createDefaultAdminAccount();
 
-        TabPane tabPane = new TabPane();
-        tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+        primaryStage.setTitle("Gestion Pharmacie - Connexion");
 
-        Tab produitsTab = new Tab("Produits", createProduitsTab());
-        Tab ventesTab = new Tab("Ventes", createVentesTab());
-        Tab utilisateursTab = new Tab("Utilisateurs", createUtilisateursTab());
-
-        tabPane.getTabs().addAll(produitsTab, ventesTab, utilisateursTab);
-
-        Scene scene = new Scene(tabPane, 1000, 700);
-        primaryStage.setScene(scene);
+        // Show login screen
+        LoginView loginView = new LoginView(primaryStage);
+        Scene loginScene = loginView.createLoginScene();
+        primaryStage.setScene(loginScene);
         primaryStage.show();
+    }
+
+    private void createDefaultAdminAccount() {
+        // Check if admin "reda" already exists
+        Utilisateur existingAdmin = utilisateurDAO.obtenirParNom("reda");
+        if (existingAdmin == null) {
+            // Create admin account
+            Admin adminReda = new Admin("ADMIN001", "reda");
+            utilisateurDAO.ajouter(adminReda);
+            System.out.println("✅ Compte admin 'reda' créé avec succès");
+        } else {
+            System.out.println("ℹ️ Compte admin 'reda' existe déjà");
+        }
     }
 
     // ==================== PRODUITS TAB ====================
